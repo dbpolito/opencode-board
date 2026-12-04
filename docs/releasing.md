@@ -1,6 +1,6 @@
 # Releasing
 
-Releases use npm package versions and matching Git tags such as `v0.2.2`. Publishing a stable GitHub release triggers [the npm publishing workflow](../.github/workflows/publish.yml).
+Releases use matching versions in `package.json` and `rune/opencode-board/plugin.toml`, with a Git tag such as `v0.3.0`. Attach the Rune ZIP to the GitHub release. Publishing a stable GitHub release triggers [the npm publishing workflow](../.github/workflows/publish.yml) for Electron.
 
 ## One-time npm setup
 
@@ -30,14 +30,14 @@ npm version patch --no-git-tag-version
 npm publish --dry-run
 ```
 
-The `prepublishOnly` hook runs type checks, builds the GUI/server/RPC entries, and runs the tests. The package should contain `dist/gui-experimental.cjs`, `dist/server.js`, `dist/rpc.js`, the README, package metadata, and MIT license.
+Update the Rune manifest and Board footer in `rune/opencode-board/init.js` to match the package version. The `prepublishOnly` hook runs type checks, builds the GUI/server/RPC entries, and runs the tests. The package should contain `dist/gui-experimental.cjs`, `dist/server.js`, `dist/rpc.js`, the README, package metadata, and MIT license.
 
 Check the board in OpenCode Desktop too. The automated tests do not cover Desktop rendering or pointer interactions.
 
 Commit and tag the release:
 
 ```sh
-git add package.json
+git add package.json rune/opencode-board/plugin.toml rune/opencode-board/init.js
 git commit -m "Release next version"
 git tag -a "v$(node -p 'require("./package.json").version')" -m "Release"
 git push --follow-tags
@@ -45,10 +45,13 @@ git push --follow-tags
 
 ## Publish a release
 
-After pushing the commit and annotated tag, create and publish a GitHub release for that tag:
+Package the Rune plugin from the release tag so the ZIP contains a single top-level `opencode-board/` folder. After pushing the commit and annotated tag, publish the release with that ZIP attached:
 
 ```sh
-gh release create "v$(node -p 'require("./package.json").version')" --verify-tag --generate-notes
+tag="v$(node -p 'require("./package.json").version')"
+asset_dir="$(mktemp -d)"
+git archive --format=zip --output="$asset_dir/opencode-board-rune.zip" "$tag:rune"
+gh release create "$tag" "$asset_dir/opencode-board-rune.zip" --verify-tag --generate-notes
 ```
 
 The **Publish to npm** workflow checks out the release tag, verifies it matches `package.json`, installs from `bun.lock`, and runs `npm publish`. Its `prepublishOnly` hook performs the checks, build, and tests before uploading anything. Drafts and prereleases do not publish to npm. Tags alone do not trigger publication.

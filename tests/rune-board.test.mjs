@@ -1,0 +1,45 @@
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { runInNewContext } from "node:vm"
+import { test } from "node:test"
+
+function load(name) {
+  const module = { exports: {} }
+  const source = readFileSync(new URL(`../rune/opencode-board/${name}.js`, import.meta.url), "utf8")
+  runInNewContext(source, { module })
+  return module.exports
+}
+
+test("Rune drop slots account for both scroll axes and the lifted card's removed space", () => {
+  const { boardColumns, landingAt } = load("drag")
+  const columns = boardColumns(
+    [{ id: "a" }, { id: "b" }, { id: "c" }], [200, 42, 200], [false, true, false],
+    [{ id: "source", status: "a" }, { id: "second", status: "a" }, { id: "other", status: "c" }],
+    () => ({ height: 80 }),
+  )
+  const scroll = { x: 50, columns: new Map([["a", 15]]) }
+  const viewport = { width: 450, height: 200 }
+  const slot = landingAt(columns, scroll, { x: 25, y: 45 }, viewport, "source")
+  assert.equal(slot.before, "second")
+  assert.equal(slot.y, 25)
+  assert.equal(landingAt(columns, scroll, { x: 175, y: 70 }, viewport, "source"), undefined)
+  const end = landingAt(columns, scroll, { x: 225, y: 175 }, viewport, "source")
+  assert.equal(end.status, "c")
+  assert.equal(end.before, undefined)
+  assert.equal(end.x, 220)
+  assert.equal(end.y, 126)
+  assert.equal(landingAt(columns, scroll, { x: 225, y: 201 }, viewport, "source"), undefined)
+})
+
+test("Rune renders standalone checkboxes inline and keeps complex Markdown intact", () => {
+  const { descriptionBlocks } = load("model")
+  const source = "Intro\r\n\r\n- [ ] First\r\n- [x] Second\r\n\r\n> - [ ] Quoted\r\n\r\n~~~\r\n- [ ] Code\r\n~~~"
+  const { blocks, remaining } = descriptionBlocks(source)
+  assert.equal(blocks[0].text, "Intro")
+  assert.equal(blocks[1].rows.map((row) => row.text).join("|"), "First|Second")
+  assert.equal(source[blocks[1].rows[0].offset], " ")
+  assert.equal(source[blocks[1].rows[1].offset], "x")
+  assert.match(blocks[2].text, /> - \[ \] Quoted/)
+  assert.match(blocks[2].text, /~~~\r\n- \[ \] Code/)
+  assert.equal(remaining.map((row) => row.text).join("|"), "Quoted")
+})

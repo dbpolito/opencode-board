@@ -1,0 +1,19 @@
+id = "opencode-board"
+name = "Board"
+version = "0.3.0"
+contract = "1.15"
+description = "A Kanban board for tasks and linked OpenCode sessions."
+homepage = "https://github.com/dbpolito/opencode-board"
+license = "MIT"
+
+[[stores]]
+name = "board"
+
+[[stores]]
+name = "collapsed-columns"
+
+[[stores]]
+name = "agent-tools"
+
+[[stores]]
+name = "detail-layout"
