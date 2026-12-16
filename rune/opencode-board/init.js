@@ -12,7 +12,7 @@ const weak = (text) => ui.text(text, { size: 12, color: "text-weak" });
 const iconButton = (icon, label, onPress, props) => ui.iconButton({ icon, label, help: label, size: "small", onPress, ...props });
 const columnGroup = "opencode-board-columns";
 const detailModes = ["overlay", "split", "full"];
-const version = "0.3.0";
+const version = "0.3.1";
 const allFilterOptions = "all";
 
 function mix(base, accent, amount) {

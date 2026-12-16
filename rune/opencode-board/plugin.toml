@@ -1,7 +1,8 @@
 id = "opencode-board"
 name = "Board"
-version = "0.3.0"
+version = "0.3.1"
 contract = "1.15"
+capabilities = ["server-write"]
 description = "A Kanban board for tasks and linked OpenCode sessions."
 homepage = "https://github.com/dbpolito/opencode-board"
 license = "MIT"
