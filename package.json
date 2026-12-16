@@ -1,6 +1,6 @@
 {
   "name": "opencode-board",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "A global Kanban task board for OpenCode Desktop",
   "license": "MIT",
   "author": "dbpolito",
@@ -18,11 +18,11 @@
   },
   "type": "module",
   "exports": {
-    ".": "./dist/server.js",
-    "./rpc": "./dist/rpc.js",
-    "./gui-experimental": "./dist/gui-experimental.cjs"
+    "./gui-experimental": "./rune/opencode-board/plugin.toml"
   },
-  "files": ["dist"],
+  "files": [
+    "rune/opencode-board"
+  ],
   "scripts": {
     "build": "vite build && bun run build:server",
     "build:server": "bun build src/server.ts src/rpc.ts --target=node --external '@opencode/*' --outdir dist",
@@ -32,13 +32,11 @@
     "check": "bun run typecheck && bun run test",
     "prepublishOnly": "bun run check"
   },
-  "dependencies": {
+  "devDependencies": {
     "@dnd-kit/dom": "^0.5.1",
     "@dnd-kit/solid": "^0.5.1",
     "@opencode/plugin": "2.2.0",
-    "marked": "^18.1.2"
-  },
-  "devDependencies": {
+    "marked": "^18.1.2",
     "@types/node": "^24.0.0",
     "effect": "4.0.1",
     "solid-js": "^1.9.0",

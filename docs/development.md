@@ -1,15 +1,8 @@
 # Development
 
-The plugin targets `@opencode/plugin` 2.2.0. See the [OpenCode V2 GUI plugin documentation](https://opencode.ai/v2/docs/build/plugins/gui) for the host APIs.
+OpenCode Dev loads the Rune plugin directly from `rune/opencode-board/plugin.toml`. Run `bun install` for development and tests.
 
 ## Local setup
-
-Build a local copy:
-
-```sh
-bun install
-bun run build
-```
 
 To load it, add the local directory to `plugins` in your global `~/.config/opencode/opencode.jsonc` in place of the npm package:
 
@@ -20,7 +13,7 @@ To load it, add the local directory to `plugins` in your global `~/.config/openc
 }
 ```
 
-Local builds reload the plugin automatically. Use `bun run dev` to rebuild on changes.
+Edit the files in `rune/opencode-board/` and reload plugins. The build scripts still exercise the legacy Electron code for regression tests.
 
 ## Testing
 

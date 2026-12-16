@@ -2,24 +2,7 @@
 
 ## Install
 
-Use a Rune build that implements plugin contract **1.15**. [Download the Rune ZIP](https://github.com/dbpolito/opencode-board/releases/latest/download/opencode-board-rune.zip) and copy the extracted `opencode-board/` folder into Rune's data directory under `plugins/`. If you have the repository checked out, you can copy [`rune/opencode-board/`](../rune/opencode-board) instead:
-
-| OS | Destination |
-| --- | --- |
-| macOS | `~/Library/Application Support/rune-opencode/plugins/opencode-board/` |
-| Windows | `%APPDATA%\rune-opencode\plugins\opencode-board\` |
-| Linux | `${XDG_DATA_HOME:-$HOME/.local/share}/rune-opencode/plugins/opencode-board/` |
-
-Enable Board when Rune asks on the next launch. On macOS you can also try it directly from this checkout:
-
-```sh
-"/Applications/OpenCode (Rune).app/Contents/MacOS/opencode-desktop" \
-  --plugin-dir "$PWD/rune/opencode-board"
-```
-
-Add `--plugin-hot` to reload on save or `--plugin-index` to inspect the registered contributions. The plugin runs from source, with no build or npm install.
-
-If your Rune build keeps its own data directory (for example, `rune-opencode.beta`), use that directory's `plugins/` folder.
+Follow the [npm installation instructions](../README.md#install). For local development, see the [development guide](development.md).
 
 ## Use the board
 
@@ -31,7 +14,7 @@ If your Rune build keeps its own data directory (for example, `rune-opencode.bet
 - **Start session** uses the current conversation's model and the task's assigned project/server, falling back to the current conversation's directory/server. It links the session and sends the task immediately. Linking or starting a session leaves the card in its current column.
 - A card's border animates while a linked session runs. Reduced motion keeps the running indicator steady and disables card and column transitions.
 
-Rune saves its board locally and shares it across windows, projects, and servers. Tasks from the npm version are stored separately and are not imported automatically.
+Rune saves its board locally and shares it across windows, projects, and servers. Tasks from Electron are stored separately and are not imported automatically.
 
 ## Agent tools
 

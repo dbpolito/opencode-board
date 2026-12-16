@@ -1,6 +1,6 @@
 # Releasing
 
-Releases use matching versions in `package.json` and `rune/opencode-board/plugin.toml`, with a Git tag such as `v0.3.0`. Attach the Rune ZIP to the GitHub release. Publishing a stable GitHub release triggers [the npm publishing workflow](../.github/workflows/publish.yml) for Electron.
+Releases use matching versions in `package.json` and `rune/opencode-board/plugin.toml`, with a Git tag such as `v0.3.0`. Attach the Rune ZIP to the GitHub release. Publishing a stable GitHub release triggers [the npm publishing workflow](../.github/workflows/publish.yml) for Rune.
 
 ## One-time npm setup
 
@@ -50,7 +50,7 @@ Package the Rune plugin from the release tag so the ZIP contains a single top-le
 ```sh
 tag="v$(node -p 'require("./package.json").version')"
 asset_dir="$(mktemp -d)"
-git archive --format=zip --output="$asset_dir/opencode-board-rune.zip" "$tag:rune"
+git archive --format=zip --output="$asset_dir/opencode-board-rune.zip" "${tag}:rune"
 gh release create "$tag" "$asset_dir/opencode-board-rune.zip" --verify-tag --generate-notes
 ```
 
